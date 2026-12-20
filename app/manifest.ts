@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Bondis AR — ProntoBus Simulator Urbano",
+    name: "Bondis AR — Proton Bus Simulator Urbano",
     short_name: "Bondis AR",
     description:
-      "Catálogo de bondis argentinos con vista previa, ficha, dueño y descarga de mods para ProntoBus Simulator Urbano (Android y PC).",
+      "Catálogo de bondis argentinos con vista previa, ficha, dueño y packs .zip con estructura real de mod para Proton Bus Simulator Urbano (Android y PC).",
     start_url: "/",
     scope: "/",
     display: "standalone",

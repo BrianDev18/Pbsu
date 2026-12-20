@@ -5,7 +5,7 @@ import { BUSES } from "@/data/buses";
 export const metadata: Metadata = {
   title: "Sobre el proyecto",
   description:
-    "Bondis AR: catálogo de mods de bondis argentinos para ProntoBus Simulator Urbano. Quiénes somos, tecnología y cómo colaborar.",
+    "Bondis AR: catálogo de packs de bondis argentinos para Proton Bus Simulator Urbano (PBSU). Quiénes somos, tecnología y cómo colaborar.",
 };
 
 const features = [
@@ -40,10 +40,11 @@ export default function SobrePage() {
           </h1>
           <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-slate-300 sm:text-base">
             Un catálogo de la comunidad para{" "}
-            <strong className="text-white">ProntoBus Simulator Urbano</strong>: los
+            <strong className="text-white">Proton Bus Simulator Urbano (PBSU)</strong>: los
             bondis argentinos que te encontrás en la calle, con su livery, su
-            historia, su dueño en el juego y un pack listo para instalar en Android
-            o en PC. Hecho con mucha murga y ganas de ruta.
+            historia, su dueño en el juego y un pack .zip con la estructura real
+            de mod para instalar en Android o en PC. Hecho con mucha murga y
+            ganas de ruta.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {[
@@ -116,11 +117,12 @@ export default function SobrePage() {
       <section className="card p-5">
         <h2 className="mb-2 text-lg font-black">⚖ Aviso</h2>
         <p className="text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-400">
-          Proyecto de fans sin fines de lucro. “ProntoBus Simulator Urbano” y las
-          marcas de las empresas de transporte pertenecen a sus respectivos
-          propietarios. Los datos de líneas y liveries son recreaciones para el
-          simulador; cualquier parecido con la realidad es homenaje. Los packs son
-          creados por autores de la comunidad (cada uno figura en su ficha).
+          Proyecto de fans sin fines de lucro. “Proton Bus Simulator Urbano”
+          (PBSU) es una marca de MEP / viamep y las marcas de las empresas de
+          transporte pertenecen a sus respectivos propietarios. Los datos de
+          líneas y liveries son recreaciones para el simulador; cualquier
+          parecido con la realidad es homenaje. Los packs son preparados por
+          autores de la comunidad (cada uno figura en su ficha).
         </p>
       </section>
     </div>

@@ -4,79 +4,79 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Guía de instalación",
   description:
-    "Cómo instalar los packs de bondis en ProntoBus Simulator Urbano: Android y PC, paso a paso.",
+    "Cómo instalar los packs de bondis en Proton Bus Simulator Urbano (PBSU): Android y PC, paso a paso, con las rutas reales.",
 };
 
 const androidSteps = [
   {
-    t: "Descargá el pack",
-    d: "Tocá el botón “Descargar mod para el juego” en la ficha del bondi. Vas a recibir un archivo .zip.",
+    t: "Descargá el pack .zip",
+    d: "Tocá “Descargar mod para el juego” en la ficha del bondi. Vas a recibir un archivo .zip con el .ini y la carpeta del bus.",
   },
   {
-    t: "Abrí el gestor de archivos",
-    d: "Usá Mis Archivos, ZArchiver o el que tengas. Necesitás acceso a las carpetas internas del teléfono.",
+    t: "Opción fácil: botón + del juego",
+    d: "Desde la v1309, PBSU tiene un botón “+” (instalador de mods) en el menú de vehículos: elegí “Compartir/Abrir con” el zip o seleccionalo con el selector de archivos del sistema. El juego lo instala solo.",
   },
   {
-    t: "Andá a la carpeta de mods",
-    d: "Ubicá Android/data/com.prontobus.surbano/files/mods/. Si la carpeta mods no existe, creala.",
+    t: "Opción manual: extraer en buses",
+    d: "Con ZArchiver o Mis Archivos, extraé el contenido del zip en Android/data/com.viamep.pbsu/files/buses/. Deben quedar DOS cosas ahí dentro: el archivo .ini y la carpeta del bus.",
   },
   {
-    t: "Extraé el zip ahí",
-    d: "Descomprimí el contenido. Debería quedar una carpeta con el nombre del bondi, por ejemplo linea-102-rosario…/",
+    t: "Revisá que el .ini quede en buses/",
+    d: "Estructura correcta: buses/<bondi>.ini y buses/<bondi>/ (con textures/ y skins/). Es importante: el .ini NO va dentro de la carpeta del bus, sino directo en buses/.",
   },
   {
-    t: "Activalo en el juego",
-    d: "Abrí ProntoBus Simulator Urbano → menú Mods → marcá el mod → ¡listo! El bondi aparece en la sala de vehículos.",
+    t: "Abrí el juego",
+    d: "Reiniciá Proton Bus Simulator Urbano: el bondi aparece en la lista de vehículos de la garaja. En Android no uses carpetas personalizadas: el sistema restringe Android/data en versiones recientes.",
   },
 ];
 
 const pcSteps = [
   {
-    t: "Descargá el pack",
-    d: "Desde la ficha del bondi, “Descargar mod para el juego”. Guardá el .zip en cualquier lugar.",
+    t: "Descargá el pack .zip",
+    d: "Desde la ficha del bondi. Guardá el archivo en cualquier lugar de tu PC.",
   },
   {
     t: "Descomprimí",
-    d: "Clic derecho → Extraer todo (Windows) o doble clic (macOS/Linux).",
+    d: "Clic derecho → Extraer todo (Windows) o doble clic (macOS/Linux). Van a ver el archivo .ini y la carpeta del bus.",
   },
   {
-    t: "Copiá la carpeta a mods",
-    d: "Windows: Documentos\\ProntoBus Simulator Urbano\\mods\\ · macOS/Linux: ~/ProntoBus Simulator Urbano/mods/",
+    t: "Copiá ambos a la carpeta buses",
+    d: "Llevá el .ini Y la carpeta a Documentos/Proton Bus Mods/buses/. En PC también podés configurar una ruta personalizada de mods desde los ajustes del juego.",
+  },
+  {
+    t: "O usá el botón +",
+    d: "PBSU en PC también acepta el instalador con “+”: seleccioná el zip directamente y el juego lo copia en su carpeta.",
   },
   {
     t: "Abrí el simulador",
-    d: "Andá al menú Mods y activá el pack. Si no aparece, reiniciá el juego.",
-  },
-  {
-    t: "Conducí",
-    d: "Seleccioná el bondi en la sala de vehículos, elegí la línea y a recorrer la ciudad.",
+    d: "Reiniciá Proton Bus Simulator Urbano y el bondi aparece en la lista de vehículos.",
   },
 ];
 
 const faqs = [
   {
-    q: "¿El mod funciona en mi versión del juego?",
-    a: "Los packs están preparados para ProntoBus Simulator Urbano v1.4 o superior, en Android 8+ y en PC (Windows 10/11, macOS y Linux).",
-  },
-  {
-    q: "¿Puedo usar varios bondis a la vez?",
-    a: "Sí. Cada pack es independiente: podés tener todos los que quieras en la carpeta mods y activarlos desde el menú del juego.",
-  },
-  {
     q: "¿Qué archivos trae cada pack?",
-    a: "manifest.json (metadatos), ficha.json (especificaciones), skin.svg y preview.svg (la pintura del bondi) y LEEME.md con las instrucciones.",
+    a: "El .zip trae: <bondi>.ini (definición con las secciones [config], [folders] y [doors]), la carpeta <bondi>/ con textures/livery.png y skins/preview.png (texturas del livery en PNG), manifest.json y LEEME.md con las instrucciones.",
   },
   {
-    q: "Android no me deja entrar a Android/data…",
-    a: "Es una restricción de los archivos modernos. Usá un gestor con permisos totales (ZArchiver, Mis Archivos) o conectá el teléfono a la PC y copiá la carpeta por USB.",
+    q: "¿Por qué el bus no aparece en la lista de vehículos?",
+    a: "Porque el pack incluye la estructura real y las texturas, pero no el modelo 3D (.3ds): esos modelos se crean en Blender 2.79 y son obra de los modders. Para completar el mod, agregá el modelo en <bondi>/models/ y descomentá las líneas models1, lights1, wheels1 y sounds1 del .ini (están explicadas en el LEEME.md).",
   },
   {
-    q: "¿Se puede jugar en el mismo bondi en Android y en PC?",
-    a: "Sí: el pack es idéntico, solo cambia la carpeta de destino. Los progresos del juego, en cambio, se guardan por dispositivo.",
+    q: "¿En qué versiones del juego funciona?",
+    a: "Proton Bus Simulator Urbano (PBSU) v1309 o superior, en Android 7.0+ y en PC (Windows). Requiere un dispositivo con 4 GB de RAM o más para mods pesados y mapas personalizados.",
   },
   {
-    q: "¿Costiene dinero?",
-    a: "No. Todos los packs del catálogo son gratuitos y de la comunidad.",
+    q: "¿Y si Android no me deja entrar a Android/data?",
+    a: "Es una restricción de los archivos modernos de Android. Usá un gestor con permisos totales (ZArchiver), o la vía más fácil: el botón “+” / “Compartir con” el juego, que instala el zip sin navegar carpetas.",
+  },
+  {
+    q: "¿Puedo instalar varios bondis a la vez?",
+    a: "Sí. Cada pack es independiente: todos los .ini y las carpetas conviven en la carpeta buses y el juego los lista todos.",
+  },
+  {
+    q: "¿Se puede repintar o editar el pack?",
+    a: "Sí. Las texturas PNG del livery están en textures/ y las skins en skins/: podés pintar tu propia versión y respetar los créditos del autor original.",
   },
 ];
 
@@ -84,13 +84,14 @@ export default function GuiaPage() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <span className="chip bg-amarillo-400 text-asfalto-950">Guía rápida</span>
+        <span className="chip bg-amarillo-400 text-asfalto-950">Guía oficial de la web</span>
         <h1 className="mt-3 text-2xl font-black sm:text-4xl">
-          Instalá tus bondis en 5 pasos
+          Instalá tus bondis en Proton Bus Simulator Urbano
         </h1>
         <p className="mt-2 max-w-2xl text-sm font-medium text-slate-600 dark:text-slate-400">
-          Sirve para todos los packs del catálogo, en Android y en PC. Si algo no
-          queda claro, abajo tenés las preguntas frecuentes.
+          Paso a paso para todos los packs del catálogo, en Android y en PC, con
+          las rutas reales de PBSU. Si algo no queda claro, abajo tenés las
+          preguntas frecuentes.
         </p>
       </div>
 
@@ -103,7 +104,7 @@ export default function GuiaPage() {
           <div>
             <h2 className="text-lg font-black">Android</h2>
             <p className="text-xs font-bold opacity-90">
-              Telétablet · ProntoBus Simulator Urbano
+              Proton Bus Simulator Urbano · v1309+
             </p>
           </div>
         </header>
@@ -130,13 +131,22 @@ export default function GuiaPage() {
         </ol>
         <div className="mx-5 mb-5 rounded-xl bg-asfalto-950 p-4">
           <p className="mb-1 text-xs font-black uppercase tracking-wide text-amarillo-400">
-            Ruta exacta
+            Ruta exacta (el .ini va directo en buses/)
           </p>
           <code className="block break-all font-mono text-xs leading-relaxed text-slate-300">
-            Android/data/com.prontobus.surbano/files/mods/
-            <span className="text-amarillo-400">NOMBRE_DEL_BONDI/</span>
+            Android/data/com.viamep.pbsu/files/buses/
             <br />
-            manifest.json · ficha.json · skin.svg · preview.svg · LEEME.md
+            <span className="text-amarillo-400">├── NOMBRE_DEL_BONDI.ini</span>
+            <br />
+            <span className="text-amarillo-400">└── NOMBRE_DEL_BONDI/</span>
+            <br />
+            {"    "}├── textures/livery.png
+            <br />
+            {"    "}├── skins/preview.png
+            <br />
+            {"    "}├── manifest.json
+            <br />
+            {"    "}└── LEEME.md
           </code>
         </div>
       </section>
@@ -150,7 +160,7 @@ export default function GuiaPage() {
           <div>
             <h2 className="text-lg font-black">PC</h2>
             <p className="text-xs font-bold opacity-90">
-              Windows · macOS · Linux
+              Windows · macOS · Linux (vía ProtonBusSimulator)
             </p>
           </div>
         </header>
@@ -177,14 +187,22 @@ export default function GuiaPage() {
         </ol>
         <div className="mx-5 mb-5 rounded-xl bg-asfalto-950 p-4">
           <p className="mb-1 text-xs font-black uppercase tracking-wide text-amarillo-400">
-            Rutas exactas
+            Ruta exacta (misma estructura que en Android)
           </p>
           <code className="block break-all font-mono text-xs leading-relaxed text-slate-300">
-            Windows: Documentos\ProntoBus Simulator Urbano\mods\
-            <span className="text-amarillo-400">NOMBRE_DEL_BONDI\</span>
+            Documentos\Proton Bus Mods\buses\
             <br />
-            macOS/Linux: ~/ProntoBus Simulator Urbano/mods/
-            <span className="text-amarillo-400">NOMBRE_DEL_BONDI/</span>
+            <span className="text-amarillo-400">├── NOMBRE_DEL_BONDI.ini</span>
+            <br />
+            <span className="text-amarillo-400">└── NOMBRE_DEL_BONDI\</span>
+            <br />
+            {"    "}├── textures\livery.png
+            <br />
+            {"    "}└── skins\preview.png
+            <br />
+            <span className="text-slate-500">
+              (también configurable en Ajustes → ruta de mods, o con el botón +)
+            </span>
           </code>
         </div>
       </section>
