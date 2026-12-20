@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-asfalto-950: #070b14;
+  --color-asfalto-900: #0d1424;
+  --color-asfalto-800: #16203a;
+  --color-asfalto-700: #22304f;
+  --color-asfalto-600: #33456e;
+
+  --color-amarillo-300: #ffe066;
+  --color-amarillo-400: #ffd23f;
+  --color-amarillo-500: #f5b301;
+
+  --color-celeste-bondi: #38a9e0;
+  --color-rojo-bondi: #e63946;
+  --color-verde-bondi: #16a34a;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-asfalto-950 dark:text-slate-100;
+  }
+  ::selection {
+    @apply bg-amarillo-400 text-asfalto-950;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-asfalto-700/60 dark:bg-asfalto-900;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-amarillo-400 px-5 py-3 text-sm font-extrabold text-asfalto-950 shadow-lg shadow-amarillo-400/30 transition active:scale-95 dark:bg-amarillo-400;
+}
+
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition active:scale-95 dark:border-asfalto-600 dark:bg-asfalto-800 dark:text-slate-200;
+}
+
+@utility safe-bottom {
+  padding-bottom: calc(0.65rem + env(safe-area-inset-bottom));
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Franja de ruta animada para el hero */
+@keyframes road-dash {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -96px;
+  }
+}
+
+.road-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ffd23f 0 48px,
+    transparent 48px 96px
+  );
+  animation: road-dash 1.4s linear infinite;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-stripes,
+  .toast-in {
+    animation: none;
+  }
+}
