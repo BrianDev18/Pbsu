@@ -8,17 +8,17 @@ const themeScript = `(function(){try{var t=localStorage.getItem('pbsu-theme');va
 
 export const metadata: Metadata = {
   title: {
-    default: "Bondis AR — ProntoBus Simulator Urbano",
+    default: "Bondis AR — Proton Bus Simulator Urbano",
     template: "%s | Bondis AR",
   },
   description:
-    "Catálogo de bondis argentinos para ProntoBus Simulator Urbano: vista previa, ficha técnica, dueño, empresa y descarga directa del mod para Android y PC.",
+    "Catálogo de bondis argentinos para Proton Bus Simulator Urbano (PBSU): vista previa, ficha técnica, dueño, empresa y descarga del pack con estructura real para Android y PC.",
   keywords: [
     "bondis",
     "colectivos",
     "Argentina",
-    "ProntoBus Simulator Urbano",
-    "simulador",
+    "Proton Bus Simulator Urbano",
+    "PBSU",
     "mods",
     "Android",
     "PC",

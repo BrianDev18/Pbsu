@@ -49,7 +49,7 @@ export function Header() {
               Bondis AR
             </span>
             <span className="block truncate text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-              ProntoBus Simulator Urbano
+              Proton Bus Simulator Urbano
             </span>
           </span>
         </Link>

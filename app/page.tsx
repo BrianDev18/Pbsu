@@ -17,13 +17,13 @@ const steps = [
   },
   {
     n: "2",
-    t: "Descargá el pack",
-    d: "Un zip con el manifest, la skin en SVG, la ficha técnica y el leeme con las instrucciones exactas.",
+    t: "Descargá el pack .zip",
+    d: "Un zip con el .ini de definición (secciones [config], [folders], [doors]), las texturas PNG del livery y el leeme con las instrucciones reales.",
   },
   {
     n: "3",
-    t: "Instalalo en el juego",
-    d: "Descomprimí en la carpeta de mods de ProntoBus Simulator Urbano (Android o PC) y activalo desde el menú Mods.",
+    t: "Instalalo en PBSU",
+    d: "Extraelo en la carpeta buses de Proton Bus Simulator Urbano (Android/data/com.viamep.pbsu/files/buses o Documentos/Proton Bus Mods/buses) y listo.",
   },
 ];
 
@@ -46,12 +46,13 @@ export default function HomePage() {
           </span>
           <h1 className="mt-4 max-w-2xl text-3xl font-black leading-[1.08] tracking-tight sm:text-5xl">
             Los bondis argentinos de{" "}
-            <span className="text-amarillo-400">ProntoBus Simulator Urbano</span>
+            <span className="text-amarillo-400">Proton Bus Simulator Urbano</span>
           </h1>
           <p className="mt-4 max-w-xl text-sm font-medium leading-relaxed text-slate-300 sm:text-base">
             Catálogo completo con vista previa, ficha técnica, empresa, dueño en el
-            juego y <strong className="text-white">descarga directa del mod</strong>{" "}
-            para usarlo en tu simulador. Todo en tu teléfono o en la compu.
+            juego y <strong className="text-white">descarga del pack .zip con la
+            estructura real de mod</strong> para Proton Bus Simulator Urbano (PBSU).
+            Todo en tu teléfono o en la compu.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="#catalogo" className="btn-primary">
@@ -146,9 +147,12 @@ export default function HomePage() {
         <div className="flex-1">
           <h3 className="font-extrabold">Funciona en Android y en PC</h3>
           <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
-            Todos los packs incluyen las dos rutas de instalación. En Android se
-            instalan en <code className="font-mono text-xs">Android/data/…/files/mods</code> y en PC en{" "}
-            <code className="font-mono text-xs">Documentos/ProntoBus Simulator Urbano/mods</code>.{" "}
+            Todos los packs traen el .ini y las texturas con las rutas reales de
+            PBSU. En Android va en{" "}
+            <code className="font-mono text-xs">Android/data/com.viamep.pbsu/files/buses</code>{" "}
+            y en PC en{" "}
+            <code className="font-mono text-xs">Documentos/Proton Bus Mods/buses</code>{" "}
+            (o con el botón <strong>+</strong> dentro del juego).{" "}
             {electricos} de los bondis son eléctricos, silenciosos y con HUD de batería.
           </p>
         </div>

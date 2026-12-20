@@ -39,7 +39,7 @@ export function BusCard({ bus, rank }: { bus: Bus; rank?: number }) {
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="text-xs font-black uppercase tracking-wide text-amarillo-500 dark:text-amarillo-400">
-              Línea {bus.linea} · {bus.ciudad}
+              🇦🇷 Línea {bus.linea} · {bus.ciudad}
             </p>
             <h3 className="mt-0.5 line-clamp-2 text-sm font-extrabold leading-snug">
               {bus.nombre}
